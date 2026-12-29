@@ -71,7 +71,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - run: docker run --rm -v "$PWD:/src:ro" zricethezav/gitleaks:v8.24.3 git /src --config /src/.gitleaks.toml --redact
+      - run: docker run --rm -v "$PWD:/src:ro" zricethezav/gitleaks:v8.24.3 git /src --config /src/.gitleaks.toml --gitleaks-ignore-path /src/.gitleaksignore --redact
   deployment:
     runs-on: ubuntu-latest
     steps:
@@ -93,3 +93,4 @@ jobs:
           docker compose up --wait --wait-timeout 180
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/api/health
           docker compose exec -T db psql -U cloudsentinel -Atc 'SELECT count(*) FROM incidents' | grep -Eq '^[1-9][0-9]*$'
+

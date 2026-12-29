@@ -1,8 +1,2 @@
 [extend]
 useDefault = true
-
-[[allowlists]]
-description = "Synthetic AWS identifiers used by demo parsers and fixtures"
-condition = "AND"
-paths = ['''^(sample_data/|backend/tests/)''']
-regexes = ['''^AKIADEMO[A-Z0-9]{12}$''']
