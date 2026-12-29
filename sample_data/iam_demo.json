@@ -1,0 +1,246 @@
+{
+  "_label": "DEMO DATA - synthetic IAM configuration snapshot for CloudSentinel. Not from a real AWS account.",
+  "account_id": "111122223333",
+  "region": "us-east-1",
+  "generated_at": "2026-12-20T14:00:00Z",
+  "root_mfa_enabled": false,
+  "password_policy": {
+    "minimum_password_length": 8,
+    "require_symbols": false,
+    "require_numbers": true,
+    "require_uppercase_characters": true,
+    "require_lowercase_characters": true,
+    "allow_users_to_change_password": true,
+    "expire_passwords": false,
+    "password_reuse_prevention": 0,
+    "max_password_age": 0
+  },
+  "policies": {
+    "arn:aws:iam::111122223333:policy/ci-deployer-policy": {
+      "name": "ci-deployer-policy",
+      "arn": "arn:aws:iam::111122223333:policy/ci-deployer-policy",
+      "document": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "*",
+            "Resource": "*"
+          }
+        ]
+      }
+    }
+  },
+  "users": [
+    {
+      "name": "analyst-svc",
+      "arn": "arn:aws:iam::111122223333:user/analyst-svc",
+      "user_id": "AIDADEMOEXAMPLE0004",
+      "create_date": "2025-02-10T09:00:00Z",
+      "password_last_used": null,
+      "console_access": false,
+      "mfa_enabled": false,
+      "attached_policies": [
+        "arn:aws:iam::aws:policy/AdministratorAccess"
+      ],
+      "inline_policies": {},
+      "access_keys": [
+        {
+          "access_key_id": "AKIADEMOEXAMPLE00004",
+          "status": "Active",
+          "create_date": "2026-05-01T10:00:00Z",
+          "last_used_date": "2026-12-20T13:05:00Z",
+          "last_used_service": "s3"
+        }
+      ]
+    },
+    {
+      "name": "ci-deployer",
+      "arn": "arn:aws:iam::111122223333:user/ci-deployer",
+      "user_id": "AIDADEMOEXAMPLE0005",
+      "create_date": "2025-01-15T09:00:00Z",
+      "password_last_used": null,
+      "console_access": false,
+      "mfa_enabled": false,
+      "attached_policies": [
+        "arn:aws:iam::111122223333:policy/ci-deployer-policy"
+      ],
+      "inline_policies": {},
+      "access_keys": [
+        {
+          "access_key_id": "AKIADEMOEXAMPLE00005",
+          "status": "Active",
+          "create_date": "2026-03-15T09:00:00Z",
+          "last_used_date": "2026-12-20T11:05:00Z",
+          "last_used_service": "iam"
+        },
+        {
+          "access_key_id": "AKIADEMOEXAMPLE00001",
+          "status": "Active",
+          "create_date": "2026-06-01T09:00:00Z",
+          "last_used_date": "2026-06-02T09:00:00Z",
+          "last_used_service": "s3"
+        }
+      ]
+    },
+    {
+      "name": "cloud-ops",
+      "arn": "arn:aws:iam::111122223333:user/cloud-ops",
+      "user_id": "AIDADEMOEXAMPLE0006",
+      "create_date": "2025-03-01T09:00:00Z",
+      "password_last_used": "2026-12-20T12:00:00Z",
+      "console_access": true,
+      "mfa_enabled": false,
+      "attached_policies": [
+        "arn:aws:iam::aws:policy/PowerUserAccess"
+      ],
+      "inline_policies": {},
+      "access_keys": [
+        {
+          "access_key_id": "AKIADEMOEXAMPLE00006",
+          "status": "Active",
+          "create_date": "2026-12-01T09:00:00Z",
+          "last_used_date": "2026-12-20T12:30:00Z",
+          "last_used_service": "ec2"
+        }
+      ]
+    },
+    {
+      "name": "break-glass",
+      "arn": "arn:aws:iam::111122223333:user/break-glass",
+      "user_id": "AIDADEMOEXAMPLE0002",
+      "create_date": "2025-06-01T09:00:00Z",
+      "password_last_used": "2026-12-19T08:00:00Z",
+      "console_access": true,
+      "mfa_enabled": true,
+      "attached_policies": [
+        "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      ],
+      "inline_policies": {},
+      "access_keys": [
+        {
+          "access_key_id": "AKIADEMOEXAMPLE00002",
+          "status": "Active",
+          "create_date": "2026-11-20T09:00:00Z",
+          "last_used_date": "2026-12-19T08:05:00Z",
+          "last_used_service": "iam"
+        }
+      ]
+    },
+    {
+      "name": "temp-admin",
+      "arn": "arn:aws:iam::111122223333:user/temp-admin",
+      "user_id": "AIDADEMOEXAMPLE0007",
+      "create_date": "2026-12-18T12:40:00Z",
+      "password_last_used": null,
+      "console_access": true,
+      "mfa_enabled": false,
+      "attached_policies": [
+        "arn:aws:iam::aws:policy/AdministratorAccess"
+      ],
+      "inline_policies": {},
+      "access_keys": [
+        {
+          "access_key_id": "AKIADEMOEXAMPLE00007",
+          "status": "Active",
+          "create_date": "2026-12-18T12:42:00Z",
+          "last_used_date": null,
+          "last_used_service": null
+        }
+      ]
+    },
+    {
+      "name": "svc-backup",
+      "arn": "arn:aws:iam::111122223333:user/svc-backup",
+      "user_id": "AIDADEMOEXAMPLE0003",
+      "create_date": "2025-04-12T09:00:00Z",
+      "password_last_used": "2026-08-01T09:00:00Z",
+      "console_access": true,
+      "mfa_enabled": false,
+      "attached_policies": [],
+      "inline_policies": {},
+      "access_keys": []
+    }
+  ],
+  "roles": [
+    {
+      "name": "ci-deployer-role",
+      "arn": "arn:aws:iam::111122223333:role/ci-deployer-role",
+      "role_id": "AROADEMOEXAMPLE0005",
+      "create_date": "2025-01-15T10:00:00Z",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::111122223333:root"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attached_policies": [
+        "arn:aws:iam::aws:policy/AdministratorAccess"
+      ],
+      "inline_policies": {
+        "inline-escalation": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": [
+                "iam:CreateAccessKey",
+                "iam:AttachUserPolicy",
+                "iam:PassRole"
+              ],
+              "Resource": "*"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "demo-cross-account-role",
+      "arn": "arn:aws:iam::111122223333:role/demo-cross-account-role",
+      "role_id": "AROADEMOEXAMPLE0008",
+      "create_date": "2026-10-01T09:00:00Z",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "*"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attached_policies": [],
+      "inline_policies": {}
+    },
+    {
+      "name": "readonly-audit-role",
+      "arn": "arn:aws:iam::111122223333:role/readonly-audit-role",
+      "role_id": "AROADEMOEXAMPLE0009",
+      "create_date": "2025-05-20T09:00:00Z",
+      "trust_policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::111122223333:root"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "attached_policies": [
+        "arn:aws:iam::aws:policy/ReadOnlyAccess"
+      ],
+      "inline_policies": {}
+    }
+  ]
+}

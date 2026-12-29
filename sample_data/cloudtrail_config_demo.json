@@ -1,0 +1,38 @@
+{
+  "_label": "DEMO DATA - synthetic CloudTrail configuration snapshot for CloudSentinel. Not from a real AWS account.",
+  "account_id": "111122223333",
+  "region": "us-east-1",
+  "generated_at": "2026-12-20T14:00:00Z",
+  "trails": [
+    {
+      "name": "cloudsentinel-demo-trail",
+      "arn": "arn:aws:cloudtrail:us-east-1:111122223333:trail/cloudsentinel-demo-trail",
+      "home_region": "us-east-1",
+      "s3_bucket_name": "cloudsentinel-demo-logs",
+      "s3_key_prefix": null,
+      "is_multi_region": false,
+      "include_global_service_events": true,
+      "log_file_validation_enabled": false,
+      "is_logging": false,
+      "kms_key_id": null,
+      "cloudwatch_logs_log_group_arn": null,
+      "bucket_exists": true,
+      "bucket_server_access_logging": true
+    },
+    {
+      "name": "cloudsentinel-org-trail",
+      "arn": "arn:aws:cloudtrail:us-east-1:111122223333:trail/cloudsentinel-org-trail",
+      "home_region": "us-east-1",
+      "s3_bucket_name": "cloudsentinel-demo-archive",
+      "s3_key_prefix": "cloudtrail",
+      "is_multi_region": true,
+      "include_global_service_events": true,
+      "log_file_validation_enabled": true,
+      "is_logging": true,
+      "kms_key_id": "arn:aws:kms:us-east-1:111122223333:key/demo-key-0001",
+      "cloudwatch_logs_log_group_arn": null,
+      "bucket_exists": true,
+      "bucket_server_access_logging": false
+    }
+  ]
+}

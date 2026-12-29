@@ -1,0 +1,141 @@
+{
+  "_label": "DEMO DATA - synthetic S3 bucket configuration snapshot for CloudSentinel. Not from a real AWS account.",
+  "account_id": "111122223333",
+  "region": "us-east-1",
+  "generated_at": "2026-12-20T14:00:00Z",
+  "buckets": [
+    {
+      "name": "cloudsentinel-demo-public-bucket",
+      "region": "us-east-1",
+      "creation_date": "2026-11-02T09:00:00Z",
+      "public_access_block": null,
+      "acl_grants": [
+        {
+          "type": "CanonicalUser",
+          "uri": null,
+          "permission": "FULL_CONTROL"
+        },
+        {
+          "type": "Group",
+          "uri": "http://acs.amazonaws.com/groups/global/AllUsers",
+          "permission": "READ"
+        }
+      ],
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::cloudsentinel-demo-public-bucket/*"
+          }
+        ]
+      },
+      "encryption": null,
+      "versioning": null,
+      "logging": null
+    },
+    {
+      "name": "cloudsentinel-demo-logs",
+      "region": "us-east-1",
+      "creation_date": "2026-10-15T09:00:00Z",
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": true,
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      },
+      "acl_grants": [
+        {
+          "type": "CanonicalUser",
+          "uri": null,
+          "permission": "FULL_CONTROL"
+        }
+      ],
+      "policy": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Deny",
+            "Principal": "*",
+            "Action": "s3:*",
+            "Resource": [
+              "arn:aws:s3:::cloudsentinel-demo-logs",
+              "arn:aws:s3:::cloudsentinel-demo-logs/*"
+            ],
+            "Condition": {
+              "Bool": {
+                "aws:SecureTransport": "false"
+              }
+            }
+          }
+        ]
+      },
+      "encryption": {
+        "rules": [
+          {
+            "algorithm": "AES256",
+            "kms_key_id": null
+          }
+        ]
+      },
+      "versioning": "Enabled",
+      "logging": {
+        "target_bucket": "cloudsentinel-demo-access-logs",
+        "target_prefix": "logs/"
+      }
+    },
+    {
+      "name": "cloudsentinel-demo-backups",
+      "region": "us-east-1",
+      "creation_date": "2026-09-10T09:00:00Z",
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": true,
+        "block_public_policy": false,
+        "restrict_public_buckets": false
+      },
+      "acl_grants": [
+        {
+          "type": "CanonicalUser",
+          "uri": null,
+          "permission": "FULL_CONTROL"
+        }
+      ],
+      "policy": null,
+      "encryption": null,
+      "versioning": "Suspended",
+      "logging": null
+    },
+    {
+      "name": "cloudsentinel-demo-archive",
+      "region": "us-east-1",
+      "creation_date": "2026-08-01T09:00:00Z",
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": true,
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      },
+      "acl_grants": [
+        {
+          "type": "CanonicalUser",
+          "uri": null,
+          "permission": "FULL_CONTROL"
+        }
+      ],
+      "policy": null,
+      "encryption": {
+        "rules": [
+          {
+            "algorithm": "aws:kms",
+            "kms_key_id": "arn:aws:kms:us-east-1:111122223333:key/demo-key-0001"
+          }
+        ]
+      },
+      "versioning": "Enabled",
+      "logging": null
+    }
+  ]
+}

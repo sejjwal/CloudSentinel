@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+@layer components {
+  .operations { @apply mx-auto max-w-5xl text-sm text-slate-300; }
+  .operations h1 { @apply text-xl font-semibold text-slate-100; }
+  .operations h2 { @apply font-semibold text-slate-100; }
+  .operations button { @apply rounded-md bg-sky-400 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-300 disabled:opacity-50; }
+  .operations select, .operations input { @apply max-w-full rounded-md border border-slate-700 bg-slate-950 p-2 text-sm; }
+  .operations summary { @apply cursor-pointer text-sky-300; }
+}
+
+body {
+  background-color: #020617;
+}
+
+::selection {
+  background-color: rgb(56 189 248 / 0.3);
+}

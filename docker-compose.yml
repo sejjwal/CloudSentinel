@@ -1,0 +1,95 @@
+services:
+  db:
+    image: postgres:16-alpine
+    command: ["postgres", "-c", "log_min_error_statement=panic", "-c", "log_error_verbosity=terse"]
+    environment:
+      POSTGRES_DB: cloudsentinel
+      POSTGRES_USER: cloudsentinel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - cloudsentinel-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudsentinel -d cloudsentinel"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+    networks:
+      sentinel:
+        ipv4_address: ${SENTINEL_NETWORK_PREFIX:-172.30.0}.2
+
+  migrate:
+    build: &api_build
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["sh", "-ec", "alembic upgrade head && python -m app.database.runtime_role"]
+    environment:
+      CLOUDSENTINEL_DATABASE_URL: postgresql+psycopg2://cloudsentinel@db:5432/cloudsentinel
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      RUNTIME_PASSWORD: ${CLOUDSENTINEL_RUNTIME_PASSWORD:?set a separate database runtime password}
+      CLOUDSENTINEL_JWT_SECRET: ${CLOUDSENTINEL_JWT_SECRET:?set a random 32+ character secret}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      sentinel:
+        ipv4_address: ${SENTINEL_NETWORK_PREFIX:-172.30.0}.5
+
+  backend:
+    build: *api_build
+    environment:
+      CLOUDSENTINEL_AUTO_CREATE_TABLES: "false"
+      CLOUDSENTINEL_MODE: ${CLOUDSENTINEL_MODE:-demo}
+      CLOUDSENTINEL_JWT_SECRET: ${CLOUDSENTINEL_JWT_SECRET:?set a random 32+ character secret in .env}
+      CLOUDSENTINEL_DATABASE_URL: postgresql+psycopg2://sentinel_runtime@db:5432/cloudsentinel
+      PGPASSWORD: ${CLOUDSENTINEL_RUNTIME_PASSWORD:?set a separate database runtime password}
+      TRUSTED_NGINX_IP: ${SENTINEL_NETWORK_PREFIX:-172.30.0}.3
+      MIGRATIONS_EXTERNAL: "true"
+      CLOUDSENTINEL_CORS_ORIGINS: ${CLOUDSENTINEL_CORS_ORIGINS:-http://localhost:8080}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      AWS_ROLE_ARN: ${AWS_ROLE_ARN:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    # API docs are available locally, but the backend is not exposed to the LAN.
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      sentinel:
+        ipv4_address: ${SENTINEL_NETWORK_PREFIX:-172.30.0}.4
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      sentinel:
+        ipv4_address: ${SENTINEL_NETWORK_PREFIX:-172.30.0}.3
+
+volumes:
+  cloudsentinel-db:
+
+networks:
+  sentinel:
+    ipam:
+      config:
+        - subnet: ${SENTINEL_NETWORK_PREFIX:-172.30.0}.0/24
